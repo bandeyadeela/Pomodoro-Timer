@@ -1,0 +1,73 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Pomodoro Timer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 300px;
+      background: linear-gradient(to right, #DB2763 , #B0DB43);
+    }
+
+    #timer {
+      font-size: 48px;
+      margin: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Pomodoro Timer</h1>
+
+  <div id="timer">00:00</div>
+
+  <button onclick="startTimer()">Start</button>
+  <button onclick="resetTimer()">Reset</button>
+
+  <script>
+    let time = 0; // start from 0 seconds
+    let timerInterval;
+
+    function updateDisplay() {
+      let minutes = Math.floor(time / 60);
+      let seconds = time % 60;
+      document.getElementById("timer").textContent =
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        time++; // count up
+        updateDisplay();
+
+        // Optional: stop at 25 minutes
+        if (time >= 25 * 60) {
+          clearInterval(timerInterval);
+          alert("25 minutes reached! Take a break.");
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      time = 0;
+      updateDisplay();
+    }
+
+    updateDisplay();
+  </script>
+</body>
+
+</html>
